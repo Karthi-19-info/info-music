@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicStream - Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MusicStream - Admin</h1>
+            <a href="index.html" class="admin-link">Back to Player</a>
+        </header>
+
+        <main>
+            <div class="admin-section">
+                <h2>Add New Song</h2>
+                <form id="addSongForm" class="song-form">
+                    <div class="form-group">
+                        <label for="title">Song Title</label>
+                        <input type="text" id="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="artist">Artist</label>
+                        <input type="text" id="artist" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="album">Album</label>
+                        <input type="text" id="album" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="coverUrl">Cover Image URL</label>
+                        <input type="url" id="coverUrl" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="audioUrl">Cloudinary Audio URL</label>
+                        <input type="url" id="audioUrl" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Add Song</button>
+                </form>
+            </div>
+
+            <div class="admin-section">
+                <h2>Manage Songs</h2>
+                <div class="songs-list" id="adminSongsList">
+                    <!-- Songs will be loaded dynamically -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Song</h2>
+            <form id="editSongForm" class="song-form">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label for="editTitle">Song Title</label>
+                    <input type="text" id="editTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="editArtist">Artist</label>
+                    <input type="text" id="editArtist" required>
+                </div>
+                <div class="form-group">
+                    <label for="editAlbum">Album</label>
+                    <input type="text" id="editAlbum" required>
+                </div>
+                <div class="form-group">
+                    <label for="editCoverUrl">Cover Image URL</label>
+                    <input type="url" id="editCoverUrl" required>
+                </div>
+                <div class="form-group">
+                    <label for="editAudioUrl">Cloudinary Audio URL</label>
+                    <input type="url" id="editAudioUrl" required>
+                </div>
+                <button type="submit" class="submit-btn">Update Song</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicStream - Player</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MusicStream</h1>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search songs, artists, albums...">
+            </div>
+            <a href="admin.html" class="admin-link">Admin</a>
+        </header>
+
+        <main>
+            <div class="songs-grid" id="songsGrid">
+                <!-- Songs will be loaded dynamically from Supabase -->
+            </div>
+        </main>
+
+        <div class="player-bar" id="playerBar">
+            <div class="player-info">
+                <img id="currentCover" src="" alt="Album Cover" class="player-cover">
+                <div class="player-details">
+                    <h4 id="currentTitle">No song selected</h4>
+                    <p id="currentArtist">-</p>
+                </div>
+            </div>
+
+            <div class="player-controls">
+                <button id="prevBtn" class="control-btn">⏮</button>
+                <button id="playPauseBtn" class="control-btn play-btn">▶</button>
+                <button id="nextBtn" class="control-btn">⏭</button>
+            </div>
+
+            <div class="player-progress">
+                <span id="currentTime">0:00</span>
+                <input type="range" id="progressBar" class="progress-bar" value="0" min="0" max="100">
+                <span id="duration">0:00</span>
+            </div>
+
+            <div class="player-volume">
+                <span>🔊</span>
+                <input type="range" id="volumeBar" class="volume-bar" value="100" min="0" max="100">
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="user.js"></script>
+</body>
+</html>
